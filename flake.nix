@@ -20,7 +20,14 @@
             python3
             # python3Packages.venvShellHook
             python3Packages.beautifulsoup4
-            python3Packages.ebooklib
+            (python3Packages.ebooklib.overrideAttrs (prev: {
+              src = pkgs.fetchFromGitHub {
+                owner = "aerkalov";
+                repo = "ebooklib";
+                rev = "629753984ca4b427c373126b81e0cae4a97dc4ea";
+                hash = "sha256-kab/pfLQmmXrnSKLo0VBpX5TP636gdUbElRVChBD9b0=";
+              };
+            }))
             python3Packages.debugpy
 
             # Add as many packages as possible here, the remaining ones via
