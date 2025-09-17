@@ -282,18 +282,18 @@ p.two-line-above {
         return chapter
 
 monthname_to_num = {
-    "January": 1,
-    "February": 2,
-    "March": 3,
-    "April": 4,
-    "May": 5,
-    "June": 6,
-    "July": 7,
-    "August": 8,
-    "September": 9,
-    "October": 10,
-    "November": 11,
-    "December": 12,
+    "January": "01",
+    "February": "02",
+    "March": "03",
+    "April": "04",
+    "May": "05",
+    "June": "06",
+    "July": "07",
+    "August": "08",
+    "September": "09",
+    "October": "10",
+    "November": "11",
+    "December": "12",
 }
 
 
@@ -444,7 +444,7 @@ ol {
 
 # CWStory.from_website("https://clarkesworldmagazine.com/bao_01_16/")
 
-for issuenr in range(178,226+1) :
+for issuenr in range(1,226+1) :
     issue = None
     pp(issuenr)
     cache_fname = f'issuedata/{issuenr:0>4}.json'
@@ -461,13 +461,3 @@ for issuenr in range(178,226+1) :
             json.dump(issue.serialize(), f, ensure_ascii=False, indent=4)
 
     issue.gen_ebook(f"issues/{issuenr:0>4}.epub")
-
-# for issuenr in range(1, 226+1) :
-    # print(f"Handling issue {issuenr:0>4}.")
-    # issue = CWIssue.from_website(issuenr)
-    # with open(f'issuedata/{issuenr:0>4}.json', 'w', encoding='utf-8') as f:
-        # json.dump(issue.serialize(), f, ensure_ascii=False, indent=4)
-
-# CWStory("https://clarkesworldmagazine.com/tashiro_07_25")
-# pp(CWStory("https://clarkesworldmagazine.com/teryna_07_25/").author)
-# pp(CWStory("https://clarkesworldmagazine.com/teryna_07_25/").translator)
